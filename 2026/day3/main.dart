@@ -16,7 +16,7 @@ void main() async {
         squares++;
       }
 
-      for (int rotation = 1; x - rotation >= 0 && y + side + rotation < trees.height; rotation++) {
+      for (int rotation = 1; x - rotation >= 0 && ny + rotation < trees.height; rotation++) {
         if (trees.at(nx, y + rotation) == '#' &&
             trees.at(x - rotation, ny) == '#' &&
             trees.at(nx - rotation, ny + rotation) == '#' ) {
