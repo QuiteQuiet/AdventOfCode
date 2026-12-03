@@ -4,7 +4,6 @@ import 'package:AdventOfCode/grid.dart';
 void main() async {
   Grid<String> trees = new Grid.string(await aoc.getInputString(), (e) => e);
 
-  Stopwatch time = Stopwatch()..start();
   List<int> squares = [0, 0];
   trees.every((int x, int y, String t) {
     if (t == '.') return;
@@ -22,5 +21,4 @@ void main() async {
   });
   print('Part 1: ${squares[0]}');
   print('Part 2: ${squares[0] + squares[1]}');
-  print(time.elapsed);
 }
