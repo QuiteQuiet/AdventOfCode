@@ -9,16 +9,17 @@ void main() async {
     if (t == '.') return;
 
     for (int side = 1; x + side < trees.width && y + side < trees.height; side++) {
-      if (trees.at(x + side, y) == '#' &&
-          trees.at(x, y + side) == '#' &&
-          trees.at(x + side, y + side) == '#' ) {
+      int nx = x + side, ny = y + side;
+      if (trees.at(nx, y) == '#' &&
+          trees.at(x, ny) == '#' &&
+          trees.at(nx, ny) == '#' ) {
         squares++;
       }
 
       for (int rotation = 1; x - rotation >= 0 && y + side + rotation < trees.height; rotation++) {
-        if (trees.at(x + side, y + rotation) == '#' &&
-            trees.at(x - rotation, y + side) == '#' &&
-            trees.at(x + side - rotation, y + side + rotation) == '#' ) {
+        if (trees.at(nx, y + rotation) == '#' &&
+            trees.at(x - rotation, ny) == '#' &&
+            trees.at(nx - rotation, ny + rotation) == '#' ) {
           rotated++;
         }
       }
