@@ -26,6 +26,7 @@ class Point {
   int get hashCode => _hash;
   @override
   String toString() => 'P($_x, $_y)';
+  String rawString() => '$_x,$_y';
 
   Point operator+(Point o) => Point(_x + o._x, _y + o._y);
   Point operator-(Point o) => Point(_x - o._x, _y - o._y);
