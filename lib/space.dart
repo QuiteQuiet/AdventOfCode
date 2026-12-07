@@ -28,9 +28,18 @@ class Point {
   String toString() => 'P($_x, $_y)';
   String rawString() => '$_x,$_y';
 
-  Point operator+(Point o) => Point(_x + o._x, _y + o._y);
-  Point operator-(Point o) => Point(_x - o._x, _y - o._y);
+  Point operator+(dynamic o) {
+    if (o is Point) return Point(_x + o._x, _y + o._y);
+    if (o is num) return Point(_x + o, _y + o);
+    throw TypeError();
+  }
+  Point operator-(dynamic o) {
+    if (o is Point) return Point(_x - o._x, _y - o._y);
+    if (o is num) return Point(_x - o, _y - o);
+    throw TypeError();
+  }
   Point operator*(num o) => Point(_x * o, _y * o);
+  Point operator/(num o) => Point(_x / o, _y / o);
 
   /// Euclidian distance between two points.
   num euclidianDist(Point o) => sqrt(pow(_x- o._x, 2) + pow(_y - o._y, 2));
