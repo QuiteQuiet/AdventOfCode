@@ -25,12 +25,12 @@ void main() async {
 
   for (final Map<String, dynamic> eq in equations) {
     String p = eq.keys.firstWhere((k) => k.isNotEmpty && eq[k] != 0);
-    num c = eq[p]!;
-    eq.keys.forEach((k) => eq[k] /= c);
+    num constant = eq[p]!;
+    eq.keys.forEach((k) => eq[k] /= constant);
     for (final Map<String, dynamic> other in equations) {
       if (!mapEquals(eq, other) && other.containsKey(p)) {
-        c = other[p]!;
-        eq.keys.forEach((k) => other[k] = (other[k] ?? 0) - eq[k]! * c);
+        constant = other[p]!;
+        eq.keys.forEach((k) => other[k] = (other[k] ?? 0) - eq[k]! * constant);
       }
     }
   }
