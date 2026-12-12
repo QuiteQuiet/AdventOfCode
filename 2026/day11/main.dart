@@ -44,12 +44,12 @@ void main() async {
       List<int> newValues = [instr.$1(range.$1), instr.$1(range.$2)]..sort();
       switch (instr.$3) {
         case '<':
-          int divider = instr.$2!;
+          int divider = instr.$2;
           newRanges.add((newValues.first, min(newValues.last, divider - 1)));
           newRanges.add((max(range.$1, divider), range.$2));
 
         case '>':
-          int divider = instr.$2!;
+          int divider = instr.$2;
           newRanges.add((max(newValues.first, divider + 1), newValues.last));
           newRanges.add((range.$1, min(range.$2, divider)));
 
