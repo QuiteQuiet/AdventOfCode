@@ -27,7 +27,6 @@ void main() async {
   }
 
   int acc = 2026;
-
   program.forEach((f) {
     switch (f.$3) {
       case '<': if (acc < f.$2) acc = f.$1(acc);
