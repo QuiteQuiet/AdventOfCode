@@ -9,7 +9,7 @@ import 'package:AdventOfCode/space.dart';
 /// This works for both the mundane and recursive weighted network as the mundane
 /// grid just has node sides of 1, while the recursive grid has weights >1.
 /// Weights in the recursive grid are the sum of all mundane grids it passed through.
-Map<Point, Map<Point, int>> bfs(Map<Point, Map<Point, int>> nodes, num side) {
+Map<Point, Map<Point, int>> djikstras(Map<Point, Map<Point, int>> nodes, num side) {
 
   bool onEdge(Point p) => p.xi == 0 || p.yi == 0 || p.xi == side - 1 || p.yi == side - 1;
 
@@ -93,12 +93,12 @@ void main() async {
         });
       }
     });
-    solutions[roomName] = bfs(nodes, side);
+    solutions[roomName] = djikstras(nodes, side);
   }
 
   // explore the recursive map through the same method
-  for (int recursions in 2.to(10)) {
-    num newSide = pow(side, recursions - 1);
+  for (int recursions in 1.to(9)) {
+    num curSide = pow(side, recursions);
 
     Map<String, Map<Point, Map<Point, int>>> newSolutions = {};
     for (String roomName in rooms.keys) {
@@ -106,17 +106,16 @@ void main() async {
 
       Grid<String> room = rooms[roomName]!.$1;
       room.every((int x, int y, String r) {
-        num xs = newSide * x, ys = newSide * y;
+        num xs = curSide * x, ys = curSide * y;
         for (Point edge in solutions[r]!.keys) {
           Map<Point, int> e = solutions[r]![edge]!;
           Point adj = Point(edge.xi + xs, edge.yi + ys);
-          reachableTiles[adj] ??= {};
           for (Point o in e.keys) {
-            reachableTiles[adj]![Point(o.xi + xs, o.yi + ys)] = e[o]!;
+            (reachableTiles[adj] ??= {})[Point(o.xi + xs, o.yi + ys)] = e[o]!;
           }
         }
       });
-      newSolutions[roomName] = bfs(reachableTiles, pow(side, recursions));
+      newSolutions[roomName] = djikstras(reachableTiles, curSide * side);
     }
     solutions = newSolutions;
   }
