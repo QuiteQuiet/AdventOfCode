@@ -19,11 +19,8 @@ List<int> passDays(List<int> fish, int dayCount) {
 }
 
 void main() async {
-  List<int> lanternfish = (await aoc.getInputString()).numbers();
-
   List<int> typesOfFish = List.filled(9, 0);
-  lanternfish.forEach((fish) => typesOfFish[fish]++);
-
+  (await aoc.getInputString()).numbers().forEach((fish) => typesOfFish[fish]++);
 
   typesOfFish = passDays(typesOfFish, 80);
   print("Part 1: ${typesOfFish.reduce((a, b) => a + b)}");
